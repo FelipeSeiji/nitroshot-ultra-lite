@@ -105,24 +105,6 @@ fn run(argc: i32, argv: *const *const i8) {
                 w.send(11, 1, &[18, 0, 0]);
                 w.send(11, 2, &[0, 0, width, height]);
                 w.send(11, 6, &[]);
-                #[cfg(feature = "bench")]
-                {
-                    unsafe {
-                        libc::sleep(2);
-                    }
-                    for j in 0..180 {
-                        paint(
-                            &mut w,
-                            (15, 15),
-                            (20 + j * (width - 40) / 180, 20 + j * (height - 40) / 180),
-                            j == 0,
-                        );
-                        unsafe {
-                            libc::usleep(16667);
-                        }
-                    }
-                    return;
-                }
             }
             (12, 1) => return,
             (15, 3) if b[2] == 1 && b[3] != 0 => return,
