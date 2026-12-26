@@ -1,0 +1,19 @@
+[Desktop Entry]
+Type=Application
+X-KDE-DBUS-Restricted-Interfaces=org.kde.KWin.ScreenShot2
+Name=NitroShot Ultra Lite
+GenericName=Captura de tela
+Exec=@HOME@/.local/bin/nitroshot
+Icon=camera-photo
+Categories=Graphics;Utility;
+Terminal=false
+Actions=Area;Tela;
+
+[Desktop Action Area]
+X-KDE-Shortcuts=Print
+Name=Selecionar área
+Exec=@HOME@/.local/bin/nitroshot area copiar
+
+[Desktop Action Tela]
+Name=Tela inteira
+Exec=@HOME@/.local/bin/nitroshot tela

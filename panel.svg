@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="344" height="366" viewBox="0 0 344 366">
+<rect width="344" height="366" fill="#11151e"/>
+<g fill="#202938"><rect x="20" y="120" width="304" height="46" rx="11"/><rect x="20" y="174" width="304" height="46" rx="11"/></g>
+<rect x="20" y="66" width="304" height="46" rx="11" fill="#61e3bf"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" stroke="#a7c6ff">
+<rect x="39" y="135" width="20" height="16" rx="2"/><path d="M40 140H58 M46 206H52 M49 202V206"/><rect x="39" y="188" width="20" height="14" rx="2"/>
+<path stroke="#10242a" d="M39 85V80H44 M54 80H59V85 M39 93V98H44 M54 98H59V93 M49 85V93 M45 89H53"/>
+<path d="M300 26L312 38 M312 26L300 38"/><path stroke="#364355" stroke-width="1" d="M20 319H324"/>
+<rect stroke="#71849f" x="26" y="240" width="18" height="18" rx="4"/><rect stroke="#71849f" x="26" y="280" width="18" height="18" rx="4"/>
+</g>
+<g font-family="DejaVu Sans" font-size="15" fill="#e0e7f5">
+<g font-weight="bold"><text x="22" y="40" font-size="21">NitroShot</text><text x="148" y="39" font-size="12" fill="#61e3bf">ULTRA LITE</text>
+<text x="76" y="94" fill="#10242a">Selecionar área</text><text x="76" y="148">Selecionar janela</text><text x="76" y="202">Tela inteira</text></g>
+<text x="58" y="254">Aguardar 3 segundos</text><text x="58" y="294">Só copiar para colar</text>
+<g font-size="12" fill="#a7b7cc"><text x="24" y="346">PNG em Imagens/NitroShot</text><text x="270" y="346">Esc</text></g></g></svg>

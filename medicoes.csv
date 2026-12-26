@@ -1,0 +1,43 @@
+﻿Etapa;Versão;Teste;RAM (KiB);CPU;Unidade CPU;Métrica RAM
+PNG 300×200;C;1;4576;6,825;ms;Pico RSS
+PNG 300×200;C;2;4416;9,267;ms;Pico RSS
+PNG 300×200;C;3;4352;8,738;ms;Pico RSS
+PNG 300×200;Rust no_std;1;516;4,26;ms;Pico RSS
+PNG 300×200;Rust no_std;2;516;4,366;ms;Pico RSS
+PNG 300×200;Rust no_std;3;516;4,651;ms;Pico RSS
+PNG 1000×700;C;1;4284;31,406;ms;Pico RSS
+PNG 1000×700;C;2;4308;31,765;ms;Pico RSS
+PNG 1000×700;C;3;4248;31,479;ms;Pico RSS
+PNG 1000×700;Rust no_std;1;544;19,676;ms;Pico RSS
+PNG 1000×700;Rust no_std;2;544;16,225;ms;Pico RSS
+PNG 1000×700;Rust no_std;3;544;19,54;ms;Pico RSS
+PNG 1920×1200;C;1;4196;65,132;ms;Pico RSS
+PNG 1920×1200;C;2;4160;72,505;ms;Pico RSS
+PNG 1920×1200;C;3;4316;66,958;ms;Pico RSS
+PNG 1920×1200;Rust no_std;1;720;37,192;ms;Pico RSS
+PNG 1920×1200;Rust no_std;2;720;30,378;ms;Pico RSS
+PNG 1920×1200;Rust no_std;3;720;28,385;ms;Pico RSS
+Abertura do painel;C;1;;199,165;ms;
+Abertura do painel;C;2;;167,118;ms;
+Abertura do painel;C;3;;198,666;ms;
+Painel;C;1;31264;0,0;% de um núcleo;RSS
+Painel;C;2;31288;0,0;% de um núcleo;RSS
+Painel;C;3;31212;0,0;% de um núcleo;RSS
+Abertura do painel;Rust no_std;1;;4,175;ms;
+Abertura do painel;Rust no_std;2;;3,161;ms;
+Abertura do painel;Rust no_std;3;;4,046;ms;
+Painel;Rust no_std;1;112;0,0;% de um núcleo;RSS
+Painel;Rust no_std;2;108;0,0;% de um núcleo;RSS
+Painel;Rust no_std;3;104;0,0;% de um núcleo;RSS
+Seletor em repouso;C;1;64;0,0;% de um núcleo;RSS
+Seletor em repouso;C;2;64;0,0;% de um núcleo;RSS
+Arraste;C;1;64;0,6377;% de um núcleo;RSS
+Arraste;C;2;64;0,6887;% de um núcleo;RSS
+Seletor em repouso;Rust no_std;1;36;0,0;% de um núcleo;RSS
+Seletor em repouso;Rust no_std;2;40;0,0;% de um núcleo;RSS
+Arraste;Rust no_std;1;36;0,4605;% de um núcleo;RSS
+Arraste;Rust no_std;2;40;0,4822;% de um núcleo;RSS
+Cópia em repouso;C;1;60;0,0;% de um núcleo;RSS
+Cópia em repouso;C;2;64;0,0;% de um núcleo;RSS
+Cópia em repouso;Rust no_std;1;36;0,0;% de um núcleo;RSS
+Cópia em repouso;Rust no_std;2;36;0,0;% de um núcleo;RSS
