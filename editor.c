@@ -12,6 +12,26 @@
 #include <sys/stat.h>
 #include <unistd.h>
 #include <fcntl.h>
+#include <stdio.h>
+
+// Prefer an unnamed, reclaimable file on the cache filesystem. On many
+// desktops /tmp is tmpfs, which keeps even cold image rows in memory.
+static FILE *scratch_rows(void) {
+    const char *cache = getenv("XDG_CACHE_HOME");
+    char path[PATH_MAX];
+    if (!cache || cache[0] != '/') {
+        const char *home = getenv("HOME");
+        if (!home || home[0] != '/' ||
+            snprintf(path, sizeof path, "%s/.cache", home) >= (int)sizeof path)
+            return tmpfile();
+        cache = path;
+    }
+    int fd = open(cache, O_TMPFILE | O_RDWR | O_CLOEXEC, 0600);
+    if (fd < 0) return tmpfile();
+    FILE *file = fdopen(fd, "w+b");
+    if (!file) close(fd);
+    return file;
+}
 
 #define BAR 44
 #define MIN(a,b) ((a)<(b)?(a):(b))
@@ -52,7 +72,7 @@ static int load(void){
     int passes=png_set_interlace_handling(p);
     png_read_update_info(p,info);
     if(png_get_rowbytes(p,info)!=(size_t)W*4)goto end;
-    rows=tmpfile();
+    rows=scratch_rows();
     if(!rows)goto end;
     for(int k=0;k<passes;k++){
         for(int y=0;y<H;y++){
