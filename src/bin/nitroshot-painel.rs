@@ -17,13 +17,15 @@ fn label(w: &mut Wire, op: u32, s: &str) {
 fn draw(w: &mut Wire, id: u32, opts: u32, focus: u32) {
     let size = W * H * 4;
     let fd = Fd(unsafe { libc::memfd_create(c"NitroShot".as_ptr(), 1) });
-    let mut row = [0u32; 344];
+    // Batch eight scanlines without allocating a second full surface.
+    let mut rows = [[0u32; 344]; 8];
     let mut y = 0usize;
     let mut x = 0usize;
     for run in include_bytes!("../../panel.rle").chunks_exact(6) {
         let mut n = u16::from_le_bytes([run[0], run[1]]) as usize;
         let color = u32::from_le_bytes(run[2..].try_into().unwrap());
         while n > 0 {
+            let row = &mut rows[y % 8];
             let count = n.min(344 - x);
             row[x..x + count].fill(color);
             x += count;
@@ -46,8 +48,22 @@ fn draw(w: &mut Wire, id: u32, opts: u32, focus: u32) {
                         row[307..310].fill(0xff61e3bf)
                     }
                 }
-                unsafe { assert!(libc::write(fd.0, row.as_ptr().cast(), 1376) == 1376) }
                 y += 1;
+                if y % 8 == 0 || y == H as usize {
+                    let bytes = ((y - 1) % 8 + 1) * W as usize * 4;
+                    let mut sent = 0;
+                    while sent < bytes {
+                        let n = unsafe {
+                            libc::write(
+                                fd.0,
+                                rows.as_ptr().cast::<u8>().add(sent).cast(),
+                                bytes - sent,
+                            )
+                        };
+                        assert!(n > 0);
+                        sent += n as usize;
+                    }
+                }
                 x = 0;
             }
         }
@@ -129,7 +145,11 @@ pub extern "C" fn main() -> i32 {
             (7, 0) => w.send(7, 3, &[b[0]]),
             (10, 0) => {
                 w.send(10, 4, &[b[0]]);
-                redraw = true
+                // Fixed-size panel. Acknowledge repeated configure events without rebuilding pixels.
+                redraw = id == 15;
+                if !redraw {
+                    w.send(9, 6, &[]);
+                }
             }
             (11, 1) => return 0,
             (12, 0) => {
