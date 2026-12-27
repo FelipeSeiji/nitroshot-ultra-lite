@@ -1,5 +1,17 @@
 # NitroShot Ultra Lite em Rust
 
+## Editor de capturas nativo
+
+Para usar o editor integrado à tecla E do painel, compile com os cabeçalhos de libpng e X11 e instale depois do painel.
+
+```sh
+cc -Os editor.c -o nitroshot-edit -lX11 -lpng -lm
+install -Dm755 nitroshot-edit "$HOME/.local/bin/nitroshot-edit"
+```
+
+O editor requer X11 ou XWayland de 24 bits. Use o mouse para marcar um retângulo, uma seta, uma cobertura ou um recorte. Z desfaz e S salva uma cópia numerada. O editor usa armazenamento temporário de quatro bytes por pixel e lê a imagem por linhas. Limites de 16.384 pixels de largura, 65.535 de altura, 100 milhões de pixels e 1.024 marcações. A gravação de vídeo continua separada do editor.
+
+
 ## Janela principal
 
 No painel principal, pressione E para editar uma captura PNG ou G para iniciar o gravador experimental. Os atalhos chamam nitroshot-edit e nitroshot-record em ~/.local/bin. Esses processos substituem o painel e consomem memória adicional. O gravador precisa da autorização de compartilhamento pelo portal do ambiente gráfico.
@@ -27,9 +39,9 @@ Instale o alvo x86_64-unknown-linux-musl do Rust. Execute no diretório do proje
 A captura usa D-Bus de sessão unix:path e KWin ScreenShot2. O PNG é codificado em blocos com miniz_oxide. O painel Wayland xdg-shell de tamanho fixo usa `panel.rle`. Esc fecha o painel. Setas e Enter selecionam as ações. O painel não oferece a integração do GTK com leitores de tela.
 
 
-## Scripts auxiliares
+## Scripts auxiliares legados
 
-Instale a partir da raiz do repositório:
+Para usar a versão anterior em Python no lugar do editor nativo, instale a partir da raiz do repositório:
 
 ```sh
 install -m755 nitroshot-edit nitroshot-record "$HOME/.local/bin/"
