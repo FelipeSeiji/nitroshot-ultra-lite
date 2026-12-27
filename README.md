@@ -17,5 +17,5 @@ Instale o alvo x86_64-unknown-linux-musl do Rust. Execute no diretório do proje
     cp target/x86_64-unknown-linux-musl/release/nitroshot target/x86_64-unknown-linux-musl/release/nitroshot-painel target/x86_64-unknown-linux-musl/release/nitroclip target/x86_64-unknown-linux-musl/release/nitroselect .
     sh instalar.sh
 
-A captura usa D-Bus de sessão unix:path e KWin ScreenShot2. O PNG é codificado em blocos com miniz_oxide. O painel Wayland xdg-shell de tamanho fixo usa panel.rle gerado de panel.svg. Cada sequência contém um contador u16 e uma cor ARGB u32 em little-endian. Esc fecha o painel. Setas e Enter selecionam as ações. O painel não oferece a integração do GTK com leitores de tela.
+A captura usa D-Bus de sessão unix:path e KWin ScreenShot2. O PNG é codificado em blocos com miniz_oxide. O painel Wayland xdg-shell de tamanho fixo usa `panel.rle`. Esc fecha o painel. Setas e Enter selecionam as ações. O painel não oferece a integração do GTK com leitores de tela.
 
