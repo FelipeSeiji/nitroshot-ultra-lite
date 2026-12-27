@@ -16,14 +16,14 @@ O editor requer X11 ou XWayland de 24 bits. Use o mouse para marcar um retângul
 
 No painel principal, pressione E para editar uma captura PNG ou G para iniciar o gravador experimental. Os atalhos chamam nitroshot-edit e nitroshot-record em ~/.local/bin. Esses processos substituem o painel e consomem memória adicional. O gravador precisa da autorização de compartilhamento pelo portal do ambiente gráfico.
 
-Estas alterações estão no código-fonte da branch principal. Para usá-las, recompile o projeto. Pacotes anteriores podem não incluir esses atalhos.
+Os executáveis desta versão incluem os atalhos descritos acima.
 
 
 Linux x86-64 com KDE Plasma 6, Wayland e um monitor na origem 0,0.
 
 ## Instalação sem compilar
 
-Baixe [o pacote para Linux x86-64](https://github.com/FelipeSeiji/nitroshot-ultra-lite/releases/download/v2.0.1/nitroshot-ultra-lite-2.0.1-linux-x86_64.tar.gz), extraia o arquivo e abra um terminal na pasta extraída. Execute `sh instalar.sh` sem sudo. O atalho Print precisa estar livre no KDE.
+Baixe [o pacote para Linux x86-64](https://github.com/FelipeSeiji/nitroshot-ultra-lite/releases/download/v2.0.2/nitroshot-ultra-lite-2.0.2-linux-x86_64.tar.gz), extraia o arquivo e abra um terminal na pasta extraída. Execute `sh instalar.sh` sem sudo. O atalho Print precisa estar livre no KDE.
 
 Print abre o seletor. Arraste com o botão esquerdo para copiar. Esc ou botão direito cancela. O menu permite salvar, copiar ou atrasar a captura. O PNG copiado usa arquivo temporário anônimo no diretório pessoal, com alternativa em memória se o sistema de arquivos não aceitar O_TMPFILE. O auxiliar termina quando a seleção da área de transferência muda.
 
