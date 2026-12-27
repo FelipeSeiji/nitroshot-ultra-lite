@@ -19,3 +19,15 @@ Instale o alvo x86_64-unknown-linux-musl do Rust. Execute no diretório do proje
 
 A captura usa D-Bus de sessão unix:path e KWin ScreenShot2. O PNG é codificado em blocos com miniz_oxide. O painel Wayland xdg-shell de tamanho fixo usa `panel.rle`. Esc fecha o painel. Setas e Enter selecionam as ações. O painel não oferece a integração do GTK com leitores de tela.
 
+
+## Complementos opcionais
+
+Instale a partir da raiz do repositório:
+
+```sh
+install -m755 nitroshot-edit nitroshot-record "$HOME/.local/bin/"
+```
+
+O editor de PNG requer GTK3, python3-gi, python3-gi-cairo e KDialog. Abra com `nitroshot-edit imagem.png`. Arraste para desenhar um retângulo, indicar uma seta, cobrir uma área ou definir o recorte final. Salvar cópia preserva a imagem original.
+
+O gravador experimental requer GTK3, python3-gi, gir1.2-gstreamer-1.0, gstreamer1.0-pipewire, gstreamer1.0-plugins-base, gstreamer1.0-plugins-good e o portal ScreenCast do ambiente gráfico. Execute `nitroshot-record` e escolha uma janela ou tela. Clique em Parar e salvar. A saída é WebM VP8 sem áudio na subpasta NitroShot de Vídeos. Para testar apenas o codificador, use `nitroshot-record --test amostra.webm`. Esse teste não valida a transmissão do compositor.
