@@ -110,7 +110,7 @@ pub extern "C" fn main() -> i32 {
     w.send(4, 0, &[9]);
     w.send(7, 2, &[10, 9]);
     w.send(10, 1, &[11]);
-    label(&mut w, 2, "NitroShot Ultra Lite");
+    label(&mut w, 2, "NitroShot | E Editar | G Gravar");
     label(&mut w, 3, "nitroshot");
     w.send(11, 7, &[W, H]);
     w.send(11, 8, &[W, H]);
@@ -160,6 +160,28 @@ pub extern "C" fn main() -> i32 {
             }
             (13, 3) if b[3] != 0 => match b[2] {
                 1 => return 0,
+                18 | 34 => {
+                    let code = b[2];
+                    drop(w);
+                    unsafe {
+                        let mut path = [0; 4096];
+                        let home = libc::getenv(c"HOME".as_ptr());
+                        if home.is_null() {
+                            return 1;
+                        }
+                        let cmd = if code == 18 {
+                            c"%s/.local/bin/nitroshot-edit"
+                        } else {
+                            c"%s/.local/bin/nitroshot-record"
+                        };
+                        let len = libc::snprintf(path.as_mut_ptr(), 4096, cmd.as_ptr(), home);
+                        if !(1..4096).contains(&len) {
+                            return 1;
+                        }
+                        libc::execv(path.as_ptr(), [path.as_ptr(), core::ptr::null()].as_ptr());
+                        return 1;
+                    }
+                }
                 28 | 57 => action = focus,
                 15 | 108 | 103 => {
                     focus = (focus + if b[2] == 103 { 4 } else { 1 }) % 5;
