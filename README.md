@@ -1,5 +1,12 @@
 # NitroShot Ultra Lite em Rust
 
+## Janela principal
+
+No painel principal, pressione E para editar uma captura PNG ou G para iniciar o gravador experimental. Os atalhos chamam nitroshot-edit e nitroshot-record em ~/.local/bin. Esses processos substituem o painel e consomem memória adicional. O gravador precisa da autorização de compartilhamento pelo portal do ambiente gráfico.
+
+Estas alterações estão no código-fonte da branch principal. Para usá-las, recompile o projeto. Pacotes anteriores podem não incluir esses atalhos.
+
+
 Linux x86-64 com KDE Plasma 6, Wayland e um monitor na origem 0,0.
 
 ## Instalação sem compilar
@@ -20,7 +27,7 @@ Instale o alvo x86_64-unknown-linux-musl do Rust. Execute no diretório do proje
 A captura usa D-Bus de sessão unix:path e KWin ScreenShot2. O PNG é codificado em blocos com miniz_oxide. O painel Wayland xdg-shell de tamanho fixo usa `panel.rle`. Esc fecha o painel. Setas e Enter selecionam as ações. O painel não oferece a integração do GTK com leitores de tela.
 
 
-## Complementos opcionais
+## Scripts auxiliares
 
 Instale a partir da raiz do repositório:
 
