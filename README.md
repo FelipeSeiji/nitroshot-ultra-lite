@@ -1,5 +1,9 @@
 # NitroShot Ultra Lite em Rust
 
+## Renderização adaptativa em v2.0.3
+
+O painel ajusta os lotes de escrita entre uma, duas e quatro linhas e informa ao compositor as regiões alteradas nos indicadores de foco e opções.
+
 ## Editor de capturas nativo
 
 Para usar o editor integrado à tecla E do painel, compile com os cabeçalhos de libpng e X11 e instale depois do painel.
@@ -23,7 +27,7 @@ Linux x86-64 com KDE Plasma 6, Wayland e um monitor na origem 0,0.
 
 ## Instalação sem compilar
 
-Baixe [o pacote para Linux x86-64](https://github.com/FelipeSeiji/nitroshot-ultra-lite/releases/download/v2.0.2/nitroshot-ultra-lite-2.0.2-linux-x86_64.tar.gz), extraia o arquivo e abra um terminal na pasta extraída. Execute `sh instalar.sh` sem sudo. O atalho Print precisa estar livre no KDE.
+Baixe [o pacote para Linux x86-64](https://github.com/FelipeSeiji/nitroshot-ultra-lite/releases/download/v2.0.3/nitroshot-ultra-lite-2.0.3-linux-x86_64.tar.gz), extraia o arquivo e abra um terminal na pasta extraída. Execute `sh instalar.sh` sem sudo. O atalho Print precisa estar livre no KDE.
 
 Print abre o seletor. Arraste com o botão esquerdo para copiar. Esc ou botão direito cancela. O menu permite salvar, copiar ou atrasar a captura. O PNG copiado usa arquivo temporário anônimo no diretório pessoal, com alternativa em memória se o sistema de arquivos não aceitar O_TMPFILE. O auxiliar termina quando a seleção da área de transferência muda.
 

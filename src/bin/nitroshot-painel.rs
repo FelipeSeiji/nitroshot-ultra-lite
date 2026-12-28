@@ -1,5 +1,7 @@
 #![no_std]
 #![no_main]
+#[path = "../adaptive.rs"]
+mod adaptive;
 use core::ffi::CStr;
 use nitro::{Fd, Wire};
 #[panic_handler]
@@ -14,18 +16,24 @@ fn label(w: &mut Wire, op: u32, s: &str) {
     unsafe { core::ptr::copy_nonoverlapping(s.as_ptr(), b[1..].as_mut_ptr().cast(), s.len()) }
     w.send(11, op, &b[..2 + s.len() / 4]);
 }
-fn draw(w: &mut Wire, id: u32, opts: u32, focus: u32) {
+fn draw(w: &mut Wire, id: u32, opts: u32, focus: u32, old: Option<(u32, u32)>) {
     let size = W * H * 4;
     let fd = Fd(unsafe { libc::memfd_create(c"NitroShot".as_ptr(), 1) });
-    // Batch eight scanlines without allocating a second full surface.
-    let mut rows = [[0u32; 344]; 8];
+    // Use fewer pages for normal redraws. Batch more rows under CPU contention.
+    let pressure = adaptive::pressure();
+    let batch = match pressure {
+        2 => 4,
+        0 => 2,
+        _ => 1,
+    };
+    let mut rows = [[0u32; 344]; 4];
     let mut y = 0usize;
     let mut x = 0usize;
     for run in include_bytes!("../../panel.rle").chunks_exact(6) {
         let mut n = u16::from_le_bytes([run[0], run[1]]) as usize;
         let color = u32::from_le_bytes(run[2..].try_into().unwrap());
         while n > 0 {
-            let row = &mut rows[y % 8];
+            let row = &mut rows[y % batch];
             let count = n.min(344 - x);
             row[x..x + count].fill(color);
             x += count;
@@ -49,8 +57,8 @@ fn draw(w: &mut Wire, id: u32, opts: u32, focus: u32) {
                     }
                 }
                 y += 1;
-                if y % 8 == 0 || y == H as usize {
-                    let bytes = ((y - 1) % 8 + 1) * W as usize * 4;
+                if y % batch == 0 || y == H as usize {
+                    let bytes = ((y - 1) % batch + 1) * W as usize * 4;
                     let mut sent = 0;
                     while sent < bytes {
                         let n = unsafe {
@@ -73,7 +81,17 @@ fn draw(w: &mut Wire, id: u32, opts: u32, focus: u32) {
     w.send(id, 0, &[id + 1, 0, W, H, 4 * W, 0]);
     w.send(id, 1, &[]);
     w.send(9, 1, &[id + 1, 0, 0]);
-    w.send(9, 2, &[0, 0, W, H]);
+    // The replacement buffer is complete; only these markers differ.
+    if let Some((prior, previous)) = old {
+        if prior != opts {
+            w.send(9, 2, &[28, 242, 14, 54]);
+        }
+        if focus != previous {
+            w.send(9, 2, &[307, 78, 3, 212]);
+        }
+    } else {
+        w.send(9, 2, &[0, 0, W, H]);
+    }
     w.send(9, 6, &[]);
     w.send(id + 1, 0, &[]);
 }
@@ -139,6 +157,7 @@ pub extern "C" fn main() -> i32 {
     loop {
         let e = w.event();
         let b = e.data;
+        let old = if id == 15 { None } else { Some((opts, focus)) };
         let mut action = 6;
         let mut redraw = false;
         match (e.id, e.op) {
@@ -225,7 +244,7 @@ pub extern "C" fn main() -> i32 {
             _ => (),
         }
         if redraw {
-            draw(&mut w, id, opts, focus);
+            draw(&mut w, id, opts, focus, old);
             id += 2
         }
     }
