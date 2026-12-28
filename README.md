@@ -1,16 +1,18 @@
 # NitroShot Ultra Lite em Rust
 
+As instruções de compilação abaixo valem para a branch principal. Os pacotes de versões anteriores podem conter auxiliares antigos.
+
 ## Renderização adaptativa em v2.0.3
 
 O painel ajusta os lotes de escrita entre uma, duas e quatro linhas e informa ao compositor as regiões alteradas nos indicadores de foco e opções.
 
 ## Editor de capturas nativo
 
-Para usar o editor integrado à tecla E do painel, compile com os cabeçalhos de libpng e X11 e instale depois do painel.
+O editor e o gravador são executáveis Rust separados. Para compilar ambos no Debian, instale pkg-config, libglib2.0-dev e libgstreamer1.0-dev. Execute antes de instalar o painel.
 
 ```sh
-cc -Os editor.c -o nitroshot-edit -lX11 -lpng -lm
-install -Dm755 nitroshot-edit "$HOME/.local/bin/nitroshot-edit"
+cargo build --locked --release --manifest-path extras/Cargo.toml
+cp extras/target/release/nitroshot-edit extras/target/release/nitroshot-record .
 ```
 
 O editor requer X11 ou XWayland de 24 bits. Use o mouse para marcar um retângulo, uma seta, uma cobertura ou um recorte. Z desfaz e S salva uma cópia numerada. O editor usa armazenamento temporário de quatro bytes por pixel e lê a imagem por linhas. Limites de 16.384 pixels de largura, 65.535 de altura, 100 milhões de pixels e 1.024 marcações. A gravação de vídeo continua separada do editor.
@@ -42,15 +44,6 @@ Instale o alvo x86_64-unknown-linux-musl do Rust. Execute no diretório do proje
 
 A captura usa D-Bus de sessão unix:path e KWin ScreenShot2. O PNG é codificado em blocos com miniz_oxide. O painel Wayland xdg-shell de tamanho fixo usa `panel.rle`. Esc fecha o painel. Setas e Enter selecionam as ações. O painel não oferece a integração do GTK com leitores de tela.
 
+## Gravação e edição
 
-## Scripts auxiliares legados
-
-Para usar a versão anterior em Python no lugar do editor nativo, instale a partir da raiz do repositório:
-
-```sh
-install -m755 nitroshot-edit nitroshot-record "$HOME/.local/bin/"
-```
-
-O editor de PNG requer GTK3, python3-gi, python3-gi-cairo e KDialog. Abra com `nitroshot-edit imagem.png`. Arraste para desenhar um retângulo, indicar uma seta, cobrir uma área ou definir o recorte final. Salvar cópia preserva a imagem original.
-
-O gravador experimental requer GTK3, python3-gi, gir1.2-gstreamer-1.0, gstreamer1.0-pipewire, gstreamer1.0-plugins-base, gstreamer1.0-plugins-good e o portal ScreenCast do ambiente gráfico. Execute `nitroshot-record` e escolha uma janela ou tela. Clique em Parar e salvar. A saída é WebM VP8 sem áudio na subpasta NitroShot de Vídeos. Para testar apenas o codificador, use `nitroshot-record --test amostra.webm`. Esse teste não valida a transmissão do compositor.
+Abra `nitroshot-edit imagem.png` ou use KDialog para escolher a imagem. O gravador experimental requer KDialog, GStreamer, gstreamer1.0-pipewire, gstreamer1.0-plugins-base, gstreamer1.0-plugins-good e o portal ScreenCast. Execute `nitroshot-record`, escolha uma janela ou tela e clique em Parar e salvar. O vídeo WebM VP8 sem áudio fica na subpasta NitroShot de Vídeos. Para testar apenas a codificação, use `nitroshot-record --test amostra.webm`.

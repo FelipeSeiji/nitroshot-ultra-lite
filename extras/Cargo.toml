@@ -1,0 +1,15 @@
+[package]
+name="nitroshot-extras"
+version="2.0.3"
+edition="2021"
+[dependencies]
+png="0.18"
+x11rb="0.13"
+gstreamer="0.24"
+gio="0.21"
+tempfile="3"
+libc="0.2"
+[profile.release]
+strip=true
+opt-level="s"
+panic="abort"
